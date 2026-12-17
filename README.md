@@ -22,7 +22,7 @@ Sin planilla conectada, la encuesta funciona igual, solo que no envía nada y el
 ## Qué hay en cada archivo
 
 - `preguntas.js`: las preguntas y sus opciones. Cada una tiene un id estable: no los cambies una vez publicada.
-- `config.js`: la dirección de la planilla (`endpoint`). Vacía por defecto.
+- `config.js`: la dirección de la planilla (`endpoint`). Si queda vacía, la encuesta no envía nada.
 - `apps-script/Code.gs`: el script de Google que recibe las respuestas (ver `CONECTAR-PLANILLA.md`).
 - `herramientas/sincronizar-codigo-gs.mjs`: si cambiás `preguntas.js`, corré `node herramientas/sincronizar-codigo-gs.mjs` para copiar la tabla a `Code.gs`.
 - `fuentes/`: Atkinson Hyperlegible Next y Source Serif 4, con sus licencias (SIL Open Font License 1.1).
