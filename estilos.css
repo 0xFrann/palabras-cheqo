@@ -76,9 +76,9 @@ input[type=text]:focus, textarea:focus { outline: none; border: 2px solid var(--
 /* Opciones grandes (lo elegido: fondo papel 200, negrita y barra de 3 px) */
 .opciones { display: flex; flex-direction: column; gap: .4rem; }
 .opt { position: relative; display: block; min-height: 2.8rem; background: #fff; border: 1px solid var(--p500); border-radius: .3rem; cursor: pointer; }
-.opt:hover { border-color: var(--i800); }
-.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.opt-t { display: grid; align-items: center; align-content: center; min-height: calc(2.8rem - 2px); padding: .5rem 1rem .5rem 1.1rem; color: var(--i800); overflow-wrap: anywhere; }
+/* Sin el dibujo del navegador: estirado a todo el ancho, el celular le pone su propio efecto al tocar. */
+.opt input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: none; outline: none; cursor: pointer; }
+.opt-t { position: relative; pointer-events: none; display: grid; align-items: center; align-content: center; min-height: calc(2.8rem - 2px); padding: .5rem 1rem .5rem 1.1rem; color: var(--i800); overflow-wrap: anywhere; }
 .opt-t::after { content: attr(data-t); font-weight: 700; height: 0; visibility: hidden; overflow: hidden; }
 .opt:has(input:checked) { background: var(--p200); }
 .opt:has(input:checked) .opt-t { font-weight: 700; }
@@ -95,9 +95,7 @@ input[type=text]:focus, textarea:focus { outline: none; border: 2px solid var(--
 .btn { max-width: 100%; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: var(--ctl); padding: 0 1rem; font: 700 .8rem/1.2rem var(--sans); border-radius: .3rem; border: 1px solid var(--p500); background: #fff; color: var(--i800); cursor: pointer; text-decoration: none; text-align: center; }
 .btn-pri { background: var(--az700); border-color: var(--az700); color: #fff; }
-.btn-pri:hover { background: var(--az800); border-color: var(--az800); }
 .btn-pri:disabled { background: var(--p300); border-color: var(--p300); color: var(--i500); cursor: not-allowed; }
-.btn-sec:hover { border-color: var(--i800); }
 .btn-pri:focus-visible { outline-color: var(--i800); }
 .enlace { background: none; border: 0; padding: 0 .2rem; min-height: var(--ctl); font: inherit; color: var(--i800); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
 
@@ -129,3 +127,15 @@ input[type=text]:focus, textarea:focus { outline: none; border: 2px solid var(--
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 .acciones.acciones-fin { position: static; padding: 0; margin-top: 1.6rem; }
+
+/* Estados: normal, hover (solo con mouse), active (mientras se toca), focus (teclado) y elegida */
+a, button, label, input, textarea { -webkit-tap-highlight-color: transparent; }
+.opt, .btn { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+@media (hover: hover) {
+  .opt:hover { border-color: var(--i800); }
+  .opt:hover:not(:has(input:checked)), .btn-sec:hover { background: #F3EFE6; border-color: var(--i800); }
+  .btn-pri:hover:not(:disabled) { background: var(--az800); border-color: var(--az800); }
+}
+.opt:active, .btn-sec:active { background: var(--p200); border-color: var(--i800); }
+.btn-pri:active:not(:disabled) { background: var(--az800); border-color: var(--az800); }
+.opt:has(input:checked) { border-color: var(--i800); }
