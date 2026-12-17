@@ -1,6 +1,6 @@
 # Conectar la encuesta con una planilla de Google
 
-Con esto, cada respuesta queda guardada en una planilla tuya, privada. No hace falta saber programar: son unos 10 minutos. Lo único que tenés que pasarnos al final es **una dirección larga** que termina en `/exec`.
+Con esto, cada respuesta queda guardada en una planilla tuya, privada. No hace falta saber programar. Lo único que tenés que pasarnos al final es **una dirección larga** que termina en `/exec`.
 
 ## 1. Crear la planilla
 

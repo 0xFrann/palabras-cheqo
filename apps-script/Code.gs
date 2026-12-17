@@ -85,7 +85,7 @@ const TABLA = {
     },
     "q05": {
       "corto": "Cheque tuyo ya firmado",
-      "situacion": "Tenías anotado un cheque tuyo para pagar, y ya lo firmaste.",
+      "situacion": "Habías anotado un cheque que ibas a hacer más adelante. Ahora ya está escrito y firmado.",
       "opciones": {
         "a": "Emitir",
         "b": "Registrar",
@@ -95,7 +95,7 @@ const TABLA = {
     },
     "q06": {
       "corto": "Pagar con lo que te dieron",
-      "situacion": "Le debés plata a un proveedor y, en lugar de plata, le pasás lo que te dio un cliente a vos.",
+      "situacion": "Le debés a un proveedor y le das un cheque que te había dado un cliente.",
       "opciones": {
         "a": "Endosar",
         "b": "Pagar con este cheque",
@@ -115,7 +115,7 @@ const TABLA = {
     },
     "q08": {
       "corto": "Esperar la fecha",
-      "situacion": "Tenés un cheque con fecha más adelante. Donde tenés tu cuenta lo cuidan por vos y lo cobran recién cuando llega esa fecha.",
+      "situacion": "Llevás al banco un cheque con fecha más adelante, para que lo tengan ellos hasta ese día.",
       "opciones": {
         "a": "Dejar en custodia",
         "b": "Guardar en el banco",
@@ -123,8 +123,8 @@ const TABLA = {
       }
     },
     "q09": {
-      "corto": "E-cheq que te sobra",
-      "situacion": "Te llega un e-cheq de alguien con quien nunca hiciste negocios, y te lo querés sacar de encima.",
+      "corto": "E-cheq que no querés",
+      "situacion": "Te mandaron un e-cheq y no lo querés.",
       "opciones": {
         "a": "Repudiar",
         "b": "Rechazar",
@@ -134,7 +134,7 @@ const TABLA = {
     },
     "q10": {
       "corto": "Cheque tuyo sin uso",
-      "situacion": "Un cheque tuyo que ya no se va a usar.",
+      "situacion": "Un cheque tuyo ya no se va a usar.",
       "opciones": {
         "a": "Anular",
         "b": "Cancelar",
@@ -142,8 +142,8 @@ const TABLA = {
       }
     },
     "q11": {
-      "corto": "Sumar a la aplicación",
-      "situacion": "Tenés papeles de pago en la mano y querés que la aplicación los tenga, para seguirlos de cerca.",
+      "corto": "Que quede en Cheqo",
+      "situacion": "Te dieron un cheque y querés que quede en Cheqo.",
       "opciones": {
         "a": "Cargar",
         "b": "Agregar",
@@ -153,7 +153,7 @@ const TABLA = {
     },
     "q12": {
       "corto": "Sin hacer nada todavía",
-      "situacion": "Un cheque que ya tenés, pero con el que todavía no hiciste ningún trámite.",
+      "situacion": "Te dieron un cheque. Lo tenés vos y todavía no hiciste nada con él.",
       "opciones": {
         "a": "Registrado",
         "b": "En cartera",
@@ -173,7 +173,7 @@ const TABLA = {
     },
     "q14": {
       "corto": "Ya no se puede cobrar",
-      "situacion": "Pasó el plazo del banco y ya no se puede cobrar.",
+      "situacion": "Pasó el plazo del banco y el cheque ya no se puede cobrar.",
       "opciones": {
         "a": "Caducado",
         "b": "Vencido",
@@ -201,7 +201,7 @@ const TABLA = {
     },
     "q17": {
       "corto": "A quién le cobrás o le pagás",
-      "situacion": "La lista de personas y negocios a los que les cobrás y a los que les pagás.",
+      "situacion": "Las personas y los negocios a los que les cobrás o les pagás.",
       "opciones": {
         "a": "Clientes y proveedores",
         "b": "Contactos",
@@ -220,7 +220,7 @@ const TABLA = {
     },
     "q19": {
       "corto": "Desde qué día",
-      "situacion": "El día desde el que ya podés ir a buscar la plata del cheque.",
+      "situacion": "El día a partir del cual el cheque se puede llevar al banco.",
       "opciones": {
         "a": "Fecha de pago",
         "b": "Fecha de cobro",
@@ -239,7 +239,7 @@ const TABLA = {
     },
     "q21": {
       "corto": "Lo que mandaste en imagen",
-      "situacion": "Las imágenes que mandaste por WhatsApp y que todavía hay que mirar una por una para dejarlas cargadas.",
+      "situacion": "Imágenes de cheques que mandaste por WhatsApp y que todavía nadie controló.",
       "opciones": {
         "a": "Fotos para revisar",
         "b": "Cheques para revisar",

@@ -5,6 +5,12 @@
   const DATOS = PREGUNTAS;
   const Q = DATOS.preguntas;
   const N = Q.length;
+  const AYUDA = {
+    acciones: "Se lo avisás a Cheqo con un botón. ¿Qué tendría que decir?",
+    estados: "¿Cómo dirías que está ese cheque?",
+    datos: "¿Cómo lo llamás vos?",
+    lugares: "¿Qué nombre le pondrías en el menú?"
+  };
   const CLAVE = "palabras-cheqo:v1";
   const TIMEOUT_MS = (typeof CONFIG !== "undefined" && CONFIG.timeoutMs) || 12000;
   const ENDPOINT = (typeof CONFIG !== "undefined" && CONFIG.endpoint) || "";
@@ -265,10 +271,10 @@
       el("h1", { class: "titulo", text: "Palabras de Cheqo" }),
       aviso ? alerta("info", aviso) : null,
       el("p", { text: "Cheqo es una aplicación para llevar el control de los cheques de un negocio. Estamos eligiendo las palabras que usa, y queremos que sean las que usás vos." }),
-      el("p", { text: "Son " + N + " preguntas cortas. No hay respuestas correctas ni incorrectas: elegí la palabra que usarías vos. Te lleva unos 5 minutos." }),
+      el("p", { text: "Son " + N + " preguntas cortas. No hay respuestas correctas ni incorrectas: elegí la palabra que usarías vos." }),
       el("section", { class: "caja", "aria-labelledby": "t-guardamos" }, [
         el("h2", { id: "t-guardamos", class: "seccion", text: "Qué guardamos" }),
-        el("p", { text: "Las palabras que elijas, tu rol y tu nombre si lo escribís. No te pedimos CUIT, teléfono, mail ni datos de tus cheques." }),
+        el("p", { text: "Las palabras que elijas o escribas, el comentario que dejes al final, tu rol, quién maneja los cheques y tu nombre si lo escribís. No te pedimos CUIT, teléfono, mail ni datos de tus cheques." }),
         el("p", { text: "Si cerrás la página, podés volver y seguir donde estabas, en este mismo celular." })
       ]),
       el("div", { class: "campo" }, [
@@ -276,14 +282,14 @@
         nombre
       ]),
       el("div", { class: "campo" }, [
-        el("p", { id: "t-rol", class: "etiqueta", text: "¿Quién sos?" }),
+        el("p", { id: "t-rol", class: "etiqueta", text: "¿Qué hacés en la empresa?" }),
         grupoRol, errRol
       ]),
       el("div", { class: "campo" }, [
         el("p", { id: "t-man", class: "etiqueta", text: "¿Quién maneja los cheques en tu empresa? (si querés contarnos)" }),
         grupoMan
       ]),
-      el("div", { class: "acciones" }, [
+      el("div", { class: "acciones acciones-fin" }, [
         el("button", { type: "submit", class: "btn btn-pri", text: hayProgreso ? "Seguir donde lo dejé" : "Empezar" })
       ])
     ]);
@@ -339,7 +345,7 @@
       else ir(n === N ? "fin" : n + 1);
     } }, [
       el("h1", { id: "situacion", class: "situacion", text: q.situacion }),
-      el("p", { class: "ayuda", text: "Elegí cómo querrías leerlo escrito en la pantalla." }),
+      el("p", { class: "ayuda", text: AYUDA[q.grupo] }),
       grupo,
       el("div", { class: "acciones" }, [
         el("button", { type: "button", class: "btn btn-sec", onclick: () => ir(n === 1 ? "inicio" : n - 1) }, [icono("atras"), "Atrás"]),

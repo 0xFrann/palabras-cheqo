@@ -30,3 +30,7 @@ Sin planilla conectada, la encuesta funciona igual, solo que no envía nada y el
 ## Publicarla
 
 Funciona desde una subcarpeta (por ejemplo GitHub Pages en `/palabras-cheqo/`): todas las direcciones son relativas.
+
+## Licencia
+
+Las fuentes tienen sus propias licencias (SIL OFL, en `fuentes/`); el resto tiene todos los derechos reservados.
