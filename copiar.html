@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Copiar el código</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .copiar { max-width: 480px; margin: 0 auto; padding: 32px 16px; }
+    .copiar button { width: 100%; min-height: 56px; margin: 24px 0 16px; border: 0; border-radius: 6px; background: #25425F; color: #fff; font: inherit; font-weight: 700; }
+    .copiar button:disabled { background: #DAD4C6; color: #5E6B7A; }
+  </style>
+</head>
+<body>
+  <main class="copiar">
+    <h1>Copiar el código</h1>
+    <p>Es el código para pegar en Apps Script. El botón lo copia entero.</p>
+    <button id="copiar" disabled>Cargando…</button>
+    <p id="aviso" role="status"></p>
+  </main>
+  <script>
+    const boton = document.getElementById("copiar"), aviso = document.getElementById("aviso");
+    let codigo = "";
+    // Se carga antes: Safari solo deja copiar en el mismo toque.
+    fetch("apps-script/Code.gs").then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => {
+      codigo = t; boton.disabled = false; boton.textContent = "Copiar todo";
+    }).catch(() => { boton.textContent = "No se pudo cargar"; aviso.textContent = "Recargá la página para probar de nuevo."; });
+    boton.addEventListener("click", () => {
+      navigator.clipboard.writeText(codigo).then(
+        () => { boton.textContent = "Copiado"; aviso.textContent = "Listo: " + codigo.trimEnd().split("\n").length + " líneas. Ahora pegalo en Apps Script."; },
+        () => { aviso.textContent = "El navegador no dejó copiar. Probá abrir esta página en Safari o Chrome."; });
+    });
+  </script>
+</body>
+</html>
