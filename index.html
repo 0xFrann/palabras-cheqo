@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Palabras de Cheqo</title>
+  <meta name="description" content="Contanos qué palabras usás vos para hablar de cheques. Son 21 preguntas cortas, sin respuestas correctas ni incorrectas.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Palabras de Cheqo">
+  <meta property="og:description" content="Contanos qué palabras usás vos para hablar de cheques. Son 21 preguntas cortas, sin respuestas correctas ni incorrectas.">
+  <meta name="theme-color" content="#F8F5EE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23192737'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#principal" onclick="document.getElementById('principal').focus();return false;">Ir al contenido</a>
+  <header class="barra">
+    <div class="barra-in">
+      <span class="marca"><span class="marca-punto" aria-hidden="true"></span>Cheqo</span>
+      <span class="progreso-texto" id="progreso-texto"></span>
+    </div>
+    <div class="prog" id="prog" hidden aria-hidden="true"><div></div></div>
+  </header>
+  <main id="principal" tabindex="-1">
+    <noscript><p class="pantalla">Esta página necesita JavaScript para funcionar. Probá abrirla desde otro navegador.</p></noscript>
+  </main>
+  <div id="anuncio" class="sr" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="preguntas.js"></script>
+  <script src="mensaje.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
